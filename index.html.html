@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CTS Lab | Ciencia, Técnica y Tecnología como Factores de Cambio Social</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              850: '#172033',
+              950: '#0b1120',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom subtle animations and scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.55);
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-ring {
+      animation: pulseRing 2.5s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.15); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-cyan-500/20 selection:text-cyan-700 dark:selection:text-cyan-300">
+
+  <!-- Barra de progreso de lectura superior -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-slate-200/70 dark:bg-slate-800/70">
+    <div id="reading-progress" class="h-full bg-gradient-to-r from-cyan-500 via-emerald-500 to-amber-500 transition-all duration-150" style="width: 0%;"></div>
+  </div>
+
+  <!-- Navegación Superior -->
+  <header class="sticky top-1 z-40 mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 pt-2">
+    <nav class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm px-4 py-3 flex items-center justify-between">
+      <!-- Logo / Marca -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 to-cyan-700 dark:from-cyan-500 dark:to-emerald-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-atom text-lg"></i>
+        </div>
+        <div>
+          <span class="font-display font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white block leading-none">CTS<span class="text-cyan-600 dark:text-cyan-400">Lab</span></span>
+          <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block">Recurso Didáctico Interactivo</span>
+        </div>
+      </a>
+
+      <!-- Enlaces de navegación Desktop -->
+      <div class="hidden lg:flex items-center gap-1 text-sm font-medium">
+        <a href="#fundamentos" class="nav-link px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">1. Fundamentos</a>
+        <a href="#motores" class="nav-link px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">2. Motores</a>
+        <a href="#historia" class="nav-link px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">3. Línea Histórica</a>
+        <a href="#debates" class="nav-link px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">4. Enfoques CTS</a>
+        <a href="#laboratorio" class="nav-link px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">5. Laboratorio</a>
+        <a href="#glosario" class="nav-link px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Glosario</a>
+      </div>
+
+      <!-- Controles derechos: Progreso + Tema + Menú Móvil -->
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">
+          <i class="fa-solid fa-graduation-cap text-emerald-500"></i>
+          <span id="xp-counter">0 / 100 pts</span>
+        </div>
+
+        <button id="theme-toggle" aria-label="Cambiar tema claro/oscuro" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+          <i id="theme-icon" class="fa-solid fa-moon"></i>
+        </button>
+
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-menu" class="hidden lg:hidden mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-lg p-3 space-y-1">
+      <a href="#fundamentos" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">1. Fundamentos Conceptuales</a>
+      <a href="#motores" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">2. Motores del Cambio Social</a>
+      <a href="#historia" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">3. Transformaciones Históricas</a>
+      <a href="#debates" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">4. Debates y Enfoques CTS</a>
+      <a href="#laboratorio" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">5. Laboratorio y Evaluación</a>
+      <a href="#glosario" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">6. Glosario y Bibliografía</a>
+    </div>
+  </header>
+
+  <!-- HERO / PORTADA DIDÁCTICA -->
+  <section id="inicio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-850 to-slate-900 text-white p-7 sm:p-12 lg:p-14 border border-slate-800 shadow-xl">
+      <!-- Decoración SVG de fondo -->
+      <svg class="absolute right-0 top-0 h-full w-1/2 opacity-15 pointer-events-none" viewBox="0 0 400 400" fill="none">
+        <circle cx="280" cy="140" r="130" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="6 6"/>
+        <circle cx="280" cy="140" r="85" stroke="#10b981" stroke-width="1.5"/>
+        <circle cx="280" cy="140" r="40" stroke="#f59e0b" stroke-width="2"/>
+        <line x1="120" y1="280" x2="360" y2="60" stroke="#38bdf8" stroke-width="1"/>
+      </svg>
+
+      <div class="relative z-10 max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-semibold tracking-wide uppercase mb-5">
+          <i class="fa-solid fa-compass"></i> Módulo Interactivo de Sociología y Estudios CTS
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-5">
+          Ciencia, técnica y tecnología como <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-300">factores de cambio social</span>
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
+          Un entorno de aprendizaje activo para diferenciar el saber empírico, el conocimiento científico y la innovación tecnológica, analizar su impacto histórico y debatir los dilemas éticos del siglo XXI.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#fundamentos" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-cyan-500/20">
+            Comenzar recorrido <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#laboratorio" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-sm transition-all">
+            <i class="fa-solid fa-flask"></i> Ir al Laboratorio CTS
+          </a>
+        </div>
+      </div>
+
+      <!-- Tarjetas resumen rápidas -->
+      <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 pt-8 border-t border-slate-800">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-hammer"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-white">Saber Hacer Empírico</h3>
+            <p class="text-xs text-slate-400 mt-0.5">La técnica como creación de una «sobrenaturaleza» (Ortega y Gasset).</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-microscope"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-white">Saber Por Qué Sistemático</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Explicación racional, verificable y falible de la realidad (Mario Bunge).</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-white">Tecnociencia Transformadora</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Acción eficiente sustentada en teorías científicas (M. Á. Quintanilla).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 pb-24">
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 1: FUNDAMENTOS CONCEPTUALES INTERACTIVOS          -->
+    <!-- ========================================================= -->
+    <section id="fundamentos" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Módulo 01 • Epistemología</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+            Fundamentos Conceptuales: Técnica, Ciencia y Tecnología
+          </h2>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md">
+          Evitar emplearlos como sinónimos es clave para comprender cómo cada esfera impulsa el cambio social. Selecciona un concepto o activa el modo comparativo.
+        </p>
+      </div>
+
+      <!-- Selector de pestañas de concepto -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Panel izquierdo: Selector y Diagrama de Retroalimentación -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-2 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col gap-2">
+            <button onclick="selectConcept('tecnica')" id="btn-concept-tecnica" class="concept-tab active flex items-center justify-between p-4 rounded-xl text-left transition-all bg-amber-500/10 border border-amber-500/40 text-slate-900 dark:text-white">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm">
+                  <i class="fa-solid fa-wrench"></i>
+                </span>
+                <div>
+                  <div class="font-bold text-base">1. Técnica</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">El saber hacer empírico</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-amber-500"></i>
+            </button>
+
+            <button onclick="selectConcept('ciencia')" id="btn-concept-ciencia" class="concept-tab flex items-center justify-between p-4 rounded-xl text-left transition-all hover:bg-slate-100 dark:hover:bg-slate-800/70 border border-transparent text-slate-700 dark:text-slate-300">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-cyan-600 text-white flex items-center justify-center shadow-sm">
+                  <i class="fa-solid fa-flask-vial"></i>
+                </span>
+                <div>
+                  <div class="font-bold text-base">2. Ciencia</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">El saber por qué sistemático</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-slate-400"></i>
+            </button>
+
+            <button onclick="selectConcept('tecnologia')" id="btn-concept-tecnologia" class="concept-tab flex items-center justify-between p-4 rounded-xl text-left transition-all hover:bg-slate-100 dark:hover:bg-slate-800/70 border border-transparent text-slate-700 dark:text-slate-300">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+                  <i class="fa-solid fa-gears"></i>
+                </span>
+                <div>
+                  <div class="font-bold text-base">3. Tecnología y Tecnociencia</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">El saber hacer con base científica</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-slate-400"></i>
+            </button>
+          </div>
+
+          <!-- Diagrama Interactivo de Retroalimentación Tecnocientífica -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Ciclo de Retroalimentación</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Tecnociencia</span>
+            </div>
+            <svg viewBox="0 0 360 190" class="w-full h-auto">
+              <!-- Flechas curvas -->
+              <path d="M 95 55 Q 180 10 265 55" fill="none" stroke="#06b6d4" stroke-width="2.5" marker-end="url(#arrow-cyan)"/>
+              <path d="M 275 85 Q 250 155 195 155" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-emerald)"/>
+              <path d="M 165 155 Q 110 155 85 85" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrow-amber)"/>
+
+              <defs>
+                <marker id="arrow-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+                </marker>
+                <marker id="arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+                </marker>
+                <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+                </marker>
+              </defs>
+
+              <!-- Nodo Técnica -->
+              <g onclick="selectConcept('tecnica')" class="cursor-pointer">
+                <rect x="20" y="45" width="90" height="40" rx="12" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="2"/>
+                <text x="65" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">TÉCNICA</text>
+              </g>
+              <!-- Nodo Ciencia -->
+              <g onclick="selectConcept('ciencia')" class="cursor-pointer">
+                <rect x="250" y="45" width="90" height="40" rx="12" fill="#06b6d4" fill-opacity="0.18" stroke="#06b6d4" stroke-width="2"/>
+                <text x="295" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">CIENCIA</text>
+              </g>
+              <!-- Nodo Tecnología -->
+              <g onclick="selectConcept('tecnologia')" class="cursor-pointer">
+                <rect x="125" y="135" width="110" height="40" rx="12" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="2"/>
+                <text x="180" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">TECNOLOGÍA</text>
+              </g>
+
+              <text x="180" y="24" text-anchor="middle" font-size="10" fill="#64748b">Problemas prácticos → Teoría</text>
+              <text x="295" y="128" text-anchor="middle" font-size="10" fill="#64748b">Leyes → Diseño</text>
+              <text x="65" y="128" text-anchor="middle" font-size="10" fill="#64748b">Nuevos instrumentos</text>
+            </svg>
+            <p class="text-xs text-slate-500 dark:text-slate-400 text-center mt-1">
+              Haz clic en los nodos del diagrama para explorar cómo cada dimensión retroalimenta a las demás.
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel derecho: Detalle dinámico del concepto -->
+        <div class="lg:col-span-7">
+          <div id="concept-detail-card" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm fade-in">
+            <!-- Se rellena dinámicamente por JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla Comparativa Interactiva -->
+      <div class="mt-8 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-100/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+            <i class="fa-solid fa-table-columns text-cyan-600 dark:text-cyan-400"></i> Matriz Comparativa Epistemológica
+          </h3>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Síntesis didáctica para análisis comparativo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3.5 px-5 font-bold">Dimensión</th>
+                <th class="py-3.5 px-5 font-bold text-amber-600 dark:text-amber-400">Técnica</th>
+                <th class="py-3.5 px-5 font-bold text-cyan-600 dark:text-cyan-400">Ciencia</th>
+                <th class="py-3.5 px-5 font-bold text-emerald-600 dark:text-emerald-400">Tecnología</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3.5 px-5 font-semibold">Naturaleza del saber</td>
+                <td class="py-3.5 px-5">Empírico, artesanal y práctico («saber hacer»).</td>
+                <td class="py-3.5 px-5">Racional, sistemático y verificable («saber por qué»).</td>
+                <td class="py-3.5 px-5">Aplicado y sistematizado («saber hacer con fundamento científico»).</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3.5 px-5 font-semibold">Método principal</td>
+                <td class="py-3.5 px-5">Observación, experiencia directa y ensayo-error.</td>
+                <td class="py-3.5 px-5">Método científico (hipótesis, experimentación, contrastación).</td>
+                <td class="py-3.5 px-5">Diseño, planificación, modelado e ingeniería basada en teorías.</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3.5 px-5 font-semibold">Finalidad primordial</td>
+                <td class="py-3.5 px-5">Resolver necesidades inmediatas modificando el entorno.</td>
+                <td class="py-3.5 px-5">Comprender, explicar y predecir fenómenos naturales y sociales.</td>
+                <td class="py-3.5 px-5">Transformar objetos/procesos de forma eficiente y escalable.</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3.5 px-5 font-semibold">Referente teórico</td>
+                <td class="py-3.5 px-5">José Ortega y Gasset (1939) — <em>«Sobrenaturaleza»</em>.</td>
+                <td class="py-3.5 px-5">Mario Bunge (1960) — <em>Conocimiento falible y objetivo</em>.</td>
+                <td class="py-3.5 px-5">Miguel Ángel Quintanilla (2005) — <em>Sistemas técnicos eficientes</em>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 2: MOTORES Y CAUSAS DEL CAMBIO SOCIAL             -->
+    <!-- ========================================================= -->
+    <section id="motores" class="scroll-mt-24">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Módulo 02 • Dinámica Sociológica</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+          Razones y Motores del Cambio Social
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 max-w-3xl">
+          Los cambios sociales ocurren cuando se alteran las estructuras, valores, comportamientos y modos de organización de una comunidad para adaptarse a nuevas condiciones o mejorar la calidad de vida. Explora cómo interactúan los cuatro grandes factores:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Factor 1: Económico -->
+        <div class="group bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-amber-400/60 transition-all">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Factor 01</span>
+          </div>
+          <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">Factores Económicos</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+            Las variaciones en los modos de producción, el desarrollo industrial, las crisis de desempleo, la distribución de la riqueza y la expansión del comercio reconfiguran las relaciones laborales y las condiciones materiales de existencia.
+          </p>
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-xs">
+            <span class="font-bold text-amber-600 dark:text-amber-400 block mb-1"><i class="fa-solid fa-lightbulb mr-1"></i> Ejemplo histórico y actual:</span>
+            La industrialización trasladó millones de campesinos hacia centros urbanos fabriles; hoy, el comercio electrónico y la economía de plataformas alteran la contratación y el consumo global.
+          </div>
+        </div>
+
+        <!-- Factor 2: Político -->
+        <div class="group bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-cyan-400/60 transition-all">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-landmark"></i>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Factor 02</span>
+          </div>
+          <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">Factores Políticos</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+            Las transformaciones en las formas de gobierno, las reformas constitucionales, las políticas públicas de I+D y las luchas por los derechos civiles modifican las instituciones y crean nuevos canales de participación ciudadana.
+          </p>
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-xs">
+            <span class="font-bold text-cyan-600 dark:text-cyan-400 block mb-1"><i class="fa-solid fa-lightbulb mr-1"></i> Ejemplo histórico y actual:</span>
+            La regulación estatal de la privacidad digital, las leyes de transparencia algorítmica y el surgimiento de movimientos ciudadanos articulados en redes digitales.
+          </div>
+        </div>
+
+        <!-- Factor 3: Culturales y Educativos -->
+        <div class="group bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-purple-400/60 transition-all">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-book-open-reader"></i>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Factor 03</span>
+          </div>
+          <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">Factores Culturales y Educativos</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+            La expansión de la educación, la circulación de nuevas ideas, los cambios en los sistemas de creencias y el intercambio intercultural transforman la mentalidad colectiva, los valores éticos y las normas de convivencia.
+          </p>
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-xs">
+            <span class="font-bold text-purple-600 dark:text-purple-400 block mb-1"><i class="fa-solid fa-lightbulb mr-1"></i> Ejemplo histórico y actual:</span>
+            La secularización impulsada por la Ilustración o la transición contemporánea hacia modelos educativos híbridos mediados por recursos digitales abiertos.
+          </div>
+        </div>
+
+        <!-- Factor 4: Científico-Tecnológicos -->
+        <div class="group bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-400/60 transition-all">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-rocket"></i>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Factor Catalizador</span>
+          </div>
+          <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">Progresos Científicos y Tecnológicos</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+            Las innovaciones disruptivas en comunicación, medicina, energía y computación redefinen la vida cotidiana, aceleran el ritmo del cambio histórico y generan tanto soluciones inéditas como nuevos dilemas éticos.
+          </p>
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-xs">
+            <span class="font-bold text-emerald-600 dark:text-emerald-400 block mb-1"><i class="fa-solid fa-lightbulb mr-1"></i> Ejemplo histórico y actual:</span>
+            La llegada de Internet, las vacunas de ARNm, la edición genética CRISPR y los modelos de inteligencia artificial generativa que reconfiguran la producción del conocimiento.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 3: LÍNEA DE TIEMPO DE TRANSFORMACIONES HISTÓRICAS -->
+    <!-- ========================================================= -->
+    <section id="historia" class="scroll-mt-24">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Módulo 03 • Evolución Histórica</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+          Línea de Tiempo de las Transformaciones Sociales
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
+          Explora las cuatro grandes etapas en las que la articulación entre técnica, ciencia y tecnología reconfiguró la civilización humana.
+        </p>
+      </div>
+
+      <!-- Navegador de Hitos Históricos -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <button onclick="selectEra(0)" id="era-btn-0" class="era-btn p-4 rounded-2xl border-2 border-amber-500 bg-amber-500/10 text-left transition-all">
+          <div class="text-xs font-bold text-amber-600 dark:text-amber-400">~10.000 a.C.</div>
+          <div class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5">1. Revolución Neolítica</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Primacía de la Técnica</div>
+        </button>
+
+        <button onclick="selectEra(1)" id="era-btn-1" class="era-btn p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-cyan-500/50 text-left transition-all">
+          <div class="text-xs font-bold text-cyan-600 dark:text-cyan-400">Siglos XV – XVII</div>
+          <div class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5">2. Rev. Científica e Imprenta</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Racionalidad y Democratización</div>
+        </button>
+
+        <button onclick="selectEra(2)" id="era-btn-2" class="era-btn p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-emerald-500/50 text-left transition-all">
+          <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Siglos XVIII – XIX</div>
+          <div class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5">3. Revolución Industrial</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Tecnología Moderna y Clases</div>
+        </button>
+
+        <button onclick="selectEra(3)" id="era-btn-3" class="era-btn p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-purple-500/50 text-left transition-all">
+          <div class="text-xs font-bold text-purple-600 dark:text-purple-400">Siglo XXI</div>
+          <div class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5">4. 4ª Rev. Industrial</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Tecnociencia y Sociedad Red</div>
+        </button>
+      </div>
+
+      <!-- Visor detallado de la Era seleccionada -->
+      <div id="era-viewer" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm fade-in">
+        <!-- Se llena dinámicamente por JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 4: DEBATES CONTEMPORÁNEOS Y ENFOQUES CTS          -->
+    <!-- ========================================================= -->
+    <section id="debates" class="scroll-mt-24">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Módulo 04 • Pensamiento Crítico</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+          Debates Contemporáneos y Enfoques CTS
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 max-w-3xl">
+          ¿La tecnología dirige de forma autónoma el destino humano, o es la sociedad quien moldea y negocia el rumbo tecnológico? Contrasta los dos grandes paradigmas teóricos y los desafíos éticos actuales.
+        </p>
+      </div>
+
+      <!-- Comparador Interactivo: Determinismo vs Construcción Social (SCOT) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Explorador Teórico: ¿Quién moldea a quién?</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Alterna entre ambas corrientes para analizar sus postulados, críticas y ejemplos.</p>
+          </div>
+          <div class="inline-flex p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-800 self-start">
+            <button onclick="switchTheory('determinismo')" id="tab-determinismo" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-all">
+              Determinismo Tecnológico
+            </button>
+            <button onclick="switchTheory('scot')" id="tab-scot" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+              Construcción Social (SCOT / ANT)
+            </button>
+          </div>
+        </div>
+
+        <div id="theory-content" class="pt-6 fade-in">
+          <!-- Contenido dinámico JS -->
+        </div>
+      </div>
+
+      <!-- Tarjetas de Impactos Críticos Actuales -->
+      <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+        <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Ejes Críticos del Debate Sociotecnológico Actual
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Capitalismo de Vigilancia -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-eye"></i>
+            </div>
+            <h4 class="font-bold text-base text-slate-900 dark:text-white mb-2">Capitalismo de Vigilancia</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Concepto de <strong>Shoshana Zuboff</strong>: modelo económico donde grandes plataformas extraen masivamente la experiencia humana como datos gratuitos para predecir y moldear conductas mediante algoritmos opacos.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] font-semibold text-rose-600 dark:text-rose-400">
+            Riesgo: Asimetría epistémica y cámaras de eco.
+          </div>
+        </div>
+
+        <!-- Sesgos Algorítmicos y Educación -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-scale-unbalanced"></i>
+            </div>
+            <h4 class="font-bold text-base text-slate-900 dark:text-white mb-2">Sesgos Algorítmicos e IA</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Los sistemas automatizados de selección laboral, crédito o justicia pueden reproducir prejuicios históricos de género, clase o etnia presentes en sus datos de entrenamiento. En educación, exige pasar del uso pasivo al pensamiento crítico.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+            Reto: Alfabetización tecnocientífica ciudadana.
+          </div>
+        </div>
+
+        <!-- Principio de Precaución -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h4 class="font-bold text-base text-slate-900 dark:text-white mb-2">Principio de Precaución</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Basado en la ética de la responsabilidad de <strong>Hans Jonas</strong>: ante riesgos plausibles de daños graves o irreversibles (IA avanzada, biología sintética, clima), la falta de certeza absoluta no justifica postergar medidas preventivas.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] font-semibold text-cyan-600 dark:text-cyan-400">
+            Enfoque: Gobernanza anticipatoria y ética.
+          </div>
+        </div>
+
+        <!-- Ciencia Abierta -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-lock-open"></i>
+            </div>
+            <h4 class="font-bold text-base text-slate-900 dark:text-white mb-2">Ciencia Abierta (UNESCO)</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Movimiento global que promueve el acceso libre y transparente a publicaciones, datos científicos, software y recursos educativos para reducir la brecha tecnológica y democratizar el conocimiento.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+            Meta: Soberanía y cooperación científica.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 5: LABORATORIO DE SIMULACIÓN Y AUTOEVALUACIÓN     -->
+    <!-- ========================================================= -->
+    <section id="laboratorio" class="scroll-mt-24">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Módulo 05 • Aplicación Práctica</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+          Laboratorio Didáctico CTS y Autoevaluación
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
+          Pon a prueba tu criterio sociotecnológico resolviendo dilemas reales y verificando tu dominio conceptual.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- SIMULADOR DE DILEMAS SOCIOTECNOLÓGICOS -->
+        <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-xs font-bold">
+                <i class="fa-solid fa-vial-circle-check"></i> Simulador de Casos CTS
+              </span>
+              <div class="flex gap-1.5">
+                <button onclick="loadDilemma(0)" id="dilemma-pill-0" class="w-7 h-7 rounded-lg text-xs font-bold bg-cyan-600 text-white">1</button>
+                <button onclick="loadDilemma(1)" id="dilemma-pill-1" class="w-7 h-7 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">2</button>
+                <button onclick="loadDilemma(2)" id="dilemma-pill-2" class="w-7 h-7 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">3</button>
+              </div>
+            </div>
+
+            <div id="dilemma-container" class="fade-in">
+              <!-- Se carga dinámicamente por JS -->
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <span>Completa los 3 casos para sumar <strong>+40 pts</strong></span>
+            <button onclick="nextDilemma()" class="font-bold text-cyan-600 dark:text-cyan-400 hover:underline">
+              Siguiente caso <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- CUESTIONARIO INTERACTIVO DE AUTOEVALUACIÓN -->
+        <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+                <i class="fa-solid fa-clipboard-check"></i> Autoevaluación Rápida
+              </span>
+              <span id="quiz-progress-label" class="text-xs font-bold text-slate-500 dark:text-slate-400">Pregunta 1 de 6</span>
+            </div>
+
+            <div id="quiz-container" class="fade-in">
+              <!-- Se carga dinámicamente por JS -->
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="text-xs text-slate-500 dark:text-slate-400">Cada acierto suma <strong>+10 pts</strong></span>
+            <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-4 py-2 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-xs font-bold hover:opacity-90 transition-opacity">
+              Continuar <i class="fa-solid fa-chevron-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 6: GLOSARIO RÁPIDO Y REFERENCIAS ACADÉMICAS       -->
+    <!-- ========================================================= -->
+    <section id="glosario" class="scroll-mt-24">
+      <!-- Contenedor vertical centrado: Glosario arriba y Referencias Académicas debajo -->
+      <div class="max-w-4xl mx-auto space-y-8">
+        <!-- Glosario Conceptual CTS centrado sin recortes -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Consulta Rápida</span>
+              <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">Glosario Conceptual CTS</h2>
+            </div>
+            <div class="relative w-full sm:w-64">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input type="text" id="glossary-search" oninput="filterGlossary()" placeholder="Filtrar término..." class="pl-9 pr-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/70 focus:border-cyan-500 text-xs sm:text-sm outline-none w-full transition-colors">
+            </div>
+          </div>
+
+          <div id="glossary-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- Se llena por JS sin max-h para mostrar todos los términos completos -->
+          </div>
+        </div>
+
+        <!-- Referencias Académicas directamente debajo del glosario -->
+        <div id="referencias" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Sustento Teórico</span>
+                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">Referencias Académicas</h2>
+              </div>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Fuentes fundamentales del módulo (APA 7)</span>
+            </div>
+
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              <li class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                <strong class="text-slate-900 dark:text-slate-200">Bunge, M. (1960).</strong> <em>La ciencia, su método y su filosofía</em>. Siglo Veinte.
+              </li>
+              <li class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                <strong class="text-slate-900 dark:text-slate-200">Castells, M. (2006).</strong> <em>La sociedad red: una visión global</em>. Alianza Editorial.
+              </li>
+              <li class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                <strong class="text-slate-900 dark:text-slate-200">Jonas, H. (1995).</strong> <em>El principio de responsabilidad: Ensayo de una ética para la civilización tecnológica</em>. Herder. (Obra original publicada en 1979).
+              </li>
+              <li class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                <strong class="text-slate-900 dark:text-slate-200">Ortega y Gasset, J. (2004).</strong> <em>Meditación de la técnica</em>. Alianza Editorial. (Obra original publicada en 1939).
+              </li>
+              <li class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                <strong class="text-slate-900 dark:text-slate-200">Quintanilla, M. Á. (2005).</strong> <em>Tecnología: Un enfoque filosófico y otros ensayos de filosofía de la tecnología</em>. Fondo de Cultura Económica.
+              </li>
+              <li class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                <strong class="text-slate-900 dark:text-slate-200">Schwab, K. (2016).</strong> <em>La cuarta revolución industrial</em>. Debate.
+              </li>
+              <li class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                <strong class="text-slate-900 dark:text-slate-200">Zuboff, S. (2020).</strong> <em>La era del capitalismo de vigilancia: La lucha por un futuro humano frente a las nuevas fronteras del poder</em>. Paidós.
+              </li>
+              <li class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                <strong class="text-slate-900 dark:text-slate-200">UNESCO. (2021).</strong> <em>Recomendación de la UNESCO sobre la Ciencia Abierta</em>. Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura.
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="copyCitationSummary()" class="mt-6 w-full py-3 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 transition-colors flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy"></i> <span id="copy-btn-text">Copiar bibliografía en formato APA</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-slate-800 dark:text-slate-200">CTSLab</span>
+        <span>• Recurso Educativo sobre Ciencia, Técnica y Tecnología como Factores de Cambio Social.</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="openPublishModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 font-bold transition-colors">
+          <i class="fa-solid fa-share-nodes"></i> Compartir / Publicar enlace
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL PARA COMPARTIR / PUBLICAR EN GITHUB PAGES -->
+  <div id="publish-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl fade-in relative">
+      <button onclick="closePublishModal()" aria-label="Cerrar modal" class="absolute top-5 right-5 w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-xs font-bold mb-3">
+        <i class="fa-brands fa-github"></i> Publicación Web Gratuita
+      </div>
+      <h3 class="font-display text-xl font-extrabold text-slate-900 dark:text-white mb-2">
+        Compartir y publicar con enlace público
+      </h3>
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+        Este recurso es un archivo único autocontenido (<code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-amber-600 dark:text-amber-400 font-mono text-xs">index.html</code>). Puedes publicarlo gratis en <strong>GitHub Pages</strong> para obtener un enlace abierto como:
+      </p>
+
+      <div class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 font-mono text-xs text-cyan-700 dark:text-cyan-300 mb-4 flex items-center justify-between gap-2">
+        <span class="truncate">https://adames01pa.github.io/ctslab/</span>
+        <span class="text-[10px] uppercase font-sans font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 shrink-0">Ejemplo URL</span>
+      </div>
+
+      <ol class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 mb-6 list-decimal list-inside">
+        <li>Crea un repositorio público en GitHub llamado <strong class="text-slate-900 dark:text-white">ctslab</strong>.</li>
+        <li>Sube o crea un archivo llamado <strong class="text-slate-900 dark:text-white">index.html</strong> y pega el código completo de esta página.</li>
+        <li>Ve a <strong class="text-slate-900 dark:text-white">Settings → Pages</strong>, selecciona la rama <strong class="text-slate-900 dark:text-white">main</strong> y guarda. En 1 minuto tu enlace estará activo para cualquier estudiante.</li>
+      </ol>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button onclick="copyFullHtmlCode()" class="flex-1 py-3 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition-colors flex items-center justify-center gap-2 shadow-sm">
+          <i class="fa-solid fa-code"></i> <span id="copy-html-btn-text">Copiar código HTML completo</span>
+        </button>
+        <button onclick="closePublishModal()" class="py-3 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LÓGICA INTERACTIVA EN JAVASCRIPT -->
+  <script>
+    // =========================================================
+    // 1. GESTIÓN DE TEMA (CLARO / OSCURO) Y PROGRESO DE LECTURA
+    // =========================================================
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const htmlEl = document.documentElement;
+
+    // Detectar preferencia del sistema
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      htmlEl.classList.add('dark');
+      themeIcon.classList.replace('fa-moon', 'fa-sun');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      if (htmlEl.classList.contains('dark')) {
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+      } else {
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+      }
+    });
+
+    // Menú móvil
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Barra de progreso de scroll
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('reading-progress').style.width = `${progress}%`;
+    });
+
+    // Sistema de puntuación didáctica (Gamificación sutil)
+    let completedDilemmas = new Set();
+    let quizScore = 0;
+
+    function updateXP() {
+      const dilemmaPts = Math.round((completedDilemmas.size / 3) * 40);
+      const total = dilemmaPts + quizScore;
+      document.getElementById('xp-counter').textContent = `${total} / 100 pts`;
+    }
+
+    // =========================================================
+    // 2. SECCIÓN 1: DATOS Y RENDER DE CONCEPTOS EPISTEMOLÓGICOS
+    // =========================================================
+    const conceptsData = {
+      tecnica: {
+        badge: 'Saber Hacer Empírico',
+        badgeColor: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
+        icon: 'fa-wrench',
+        iconBg: 'bg-amber-500',
+        title: 'La Técnica: Reforma de la Naturaleza',
+        author: 'José Ortega y Gasset (1939/2004) — Meditación de la técnica',
+        definition: 'Constituye el conjunto de procedimientos, habilidades y reglas prácticas adquiridas mediante la experiencia, la observación y el ensayo-error para modificar el entorno y satisfacer necesidades inmediatas.',
+        quote: '«La técnica es la reforma que el ser humano impone a la naturaleza en vista de la satisfacción de sus necesidades, creando una auténtica "sobrenaturaleza".»',
+        points: [
+          'Es históricamente anterior a la ciencia moderna (ej. dominio del fuego, talla lítica, metalurgia artesanal).',
+          'No requiere comprender las leyes físicas o químicas subyacentes que explican por qué un procedimiento funciona.',
+          'Se transmite principalmente por imitación, aprendizaje gremial y tradición práctica.'
+        ],
+        socialImpact: 'Permitió a los grupos humanos superar las limitaciones biológicas frente al clima y la escasez, posibilitando el paso del nomadismo al sedentarismo.'
+      },
+      ciencia: {
+        badge: 'Saber Por Qué Sistemático',
+        badgeColor: 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300',
+        icon: 'fa-flask-vial',
+        iconBg: 'bg-cyan-600',
+        title: 'La Ciencia: Conocimiento Racional y Falible',
+        author: 'Mario Bunge (1960) — La ciencia, su método y su filosofía',
+        definition: 'Es el cuerpo de conocimientos racionales, sistemáticos, exactos, verificables y por consiguiente falibles que busca comprender, explicar y predecir los fenómenos de la realidad natural y social.',
+        quote: '«El motor de la ciencia es la curiosidad epistémica y la búsqueda de la verdad objetiva mediante el método científico: formulación de hipótesis, experimentación, contrastación y teorización.»',
+        points: [
+          'Su objetivo primario no es fabricar artefactos comerciales, sino construir leyes universales y modelos explicativos.',
+          'Es autocorrectiva (falible): toda teoría está sujeta a revisión ante nueva evidencia empírica.',
+          'Se divide en ciencias formales (lógica, matemática) y ciencias fácticas (naturales y sociales).'
+        ],
+        socialImpact: 'Desplazó las explicaciones dogmáticas y míticas del mundo por la racionalidad empírica, sentando las bases culturales de la Modernidad y la Ilustración.'
+      },
+      tecnologia: {
+        badge: 'Saber Hacer con Fundamento Científico',
+        badgeColor: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+        icon: 'fa-gears',
+        iconBg: 'bg-emerald-600',
+        title: 'Tecnología y Retroalimentación Tecnocientífica',
+        author: 'Miguel Ángel Quintanilla (2005) — Tecnología: Un enfoque filosófico',
+        definition: 'Surge de la convergencia sistemática entre el conocimiento científico y la acción técnica. Es un sistema de acciones humanas intencionalmente orientado a transformar objetos concretos para lograr de forma eficiente un resultado valioso, sustentado en teorías científicas.',
+        quote: '«A diferencia de la técnica artesanal, la tecnología diseña, planifica y optimiza procesos mediante teorías científicas, generando a su vez nuevos instrumentos que permiten a la ciencia avanzar.»',
+        points: [
+          'Establece una relación de retroalimentación continua con la ciencia (conocida hoy como tecnociencia).',
+          'Incorpora criterios de eficiencia, estandarización, escalabilidad industrial e impacto económico.',
+          'Ejemplos claros: reactores nucleares, telecomunicaciones satelitales, edición genética CRISPR e inteligencia artificial.'
+        ],
+        socialImpact: 'Es el principal catalizador de las revoluciones industriales y digitales contemporáneas, transformando el trabajo, la medicina, la política y la vida cotidiana.'
+      }
+    };
+
+    function selectConcept(key) {
+      const data = conceptsData[key];
+      // Actualizar estilos de botones
+      ['tecnica', 'ciencia', 'tecnologia'].forEach(k => {
+        const btn = document.getElementById(`btn-concept-${k}`);
+        if (k === key) {
+          btn.className = `concept-tab active flex items-center justify-between p-4 rounded-xl text-left transition-all bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white shadow-sm`;
+        } else {
+          btn.className = `concept-tab flex items-center justify-between p-4 rounded-xl text-left transition-all hover:bg-slate-100 dark:hover:bg-slate-800/70 border border-transparent text-slate-700 dark:text-slate-300`;
+        }
+      });
+
+      const container = document.getElementById('concept-detail-card');
+      container.classList.remove('fade-in');
+      void container.offsetWidth; // trigger reflow
+      container.classList.add('fade-in');
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold ${data.badgeColor}">${data.badge}</span>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400"><i class="fa-solid fa-feather-pointed mr-1"></i> ${data.author}</span>
+        </div>
+        <div class="flex items-center gap-3.5 mb-4">
+          <div class="w-12 h-12 rounded-2xl ${data.iconBg} text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+            <i class="fa-solid ${data.icon}"></i>
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">${data.title}</h3>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed mb-5">
+          ${data.definition}
+        </p>
+        <blockquote class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-cyan-500 italic text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-5">
+          ${data.quote}
+        </blockquote>
+        <div class="space-y-2 mb-5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Rasgos Epistemológicos Clave:</h4>
+          <ul class="space-y-2">
+            ${data.points.map(p => `
+              <li class="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300">
+                <i class="fa-solid fa-circle-check text-emerald-500 mt-1 shrink-0"></i>
+                <span>${p}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+        <div class="p-4 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-800 text-white text-xs sm:text-sm">
+          <span class="font-bold text-cyan-400 uppercase tracking-wider text-[11px] block mb-1">Impacto en el Cambio Social:</span>
+          ${data.socialImpact}
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 3. SECCIÓN 3: LÍNEA DE TIEMPO HISTÓRICA INTERACTIVA
+    // =========================================================
+    const erasData = [
+      {
+        period: 'Hace ~10.000 años (Neolítico)',
+        title: 'La Revolución Neolítica: Primacía de la Técnica',
+        tag: 'Transformación Agraria y Sedentarismo',
+        tagColor: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
+        summary: 'El desarrollo empírico de técnicas agrícolas (selección de semillas, calendarios lunares rudimentarios, sistemas de irrigación) y la domesticación de animales permitieron abandonar el nomadismo de caza y recolección.',
+        transformations: [
+          { title: 'Excedentes Alimentarios', desc: 'La producción planificada superó la subsistencia inmediata, permitiendo almacenar granos y sostener poblaciones mayores.' },
+          { title: 'División Social del Trabajo', desc: 'Al no requerirse que toda la población buscara alimento, surgieron artesanos, sacerdotes, guerreros y administradores.' },
+          { title: 'Urbanización y Estado', desc: 'Nacieron las primeras aldeas y ciudades-Estado, la propiedad privada de la tierra y la estratificación política.' }
+        ]
+      },
+      {
+        period: 'Siglos XV – XVII',
+        title: 'La Revolución Científica y la Imprenta de Tipos Móviles',
+        tag: 'Democratización del Saber y Racionalidad',
+        tagColor: 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300',
+        summary: 'La convergencia entre el perfeccionamiento técnico de la imprenta por Johannes Gutenberg (c. 1440) y la consolidación del método científico experimental (Copérnico, Galileo, Newton) fracturó el orden medieval.',
+        transformations: [
+          { title: 'Ruptura del Monopolio Intelectual', desc: 'Los libros dejaron de copiarse manualmente en monasterios; el conocimiento se abarató y circuló en lenguas vernáculas.' },
+          { title: 'Reforma y Renacimiento', desc: 'La libre interpretación de textos catalizó la Reforma Protestante, el humanismo y el debate público.' },
+          { title: 'Bases de la Modernidad', desc: 'La observación empírica y la matematización de la naturaleza desplazaron el dogma, preparando el terreno para la Ilustración.' }
+        ]
+      },
+      {
+        period: 'Siglos XVIII – XIX',
+        title: 'La Revolución Industrial: Nacimiento de la Tecnología Moderna',
+        tag: 'Mecanización, Urbanización y Nuevas Clases',
+        tagColor: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+        summary: 'Por primera vez, el conocimiento científico (termodinámica, mecánica clásica, química) se integró sistemáticamente con la ingeniería para crear la máquina de vapor, el telar mecánico y el ferrocarril.',
+        transformations: [
+          { title: 'Economía Fabril y Urbana', desc: 'Transición acelerada de talleres artesanales y economías agrarias hacia grandes fábricas y metrópolis industriales.' },
+          { title: 'Nueva Estructura de Clases', desc: 'Emergencia de la burguesía industrial (propietaria del capital y las máquinas) y el proletariado urbano (fuerza de trabajo asalariada).' },
+          { title: 'Movimientos Sociales y Derechos', desc: 'La redefinición de los horarios laborales impulsó el sindicalismo, las leyes laborales y nuevas doctrinas económicas y políticas.' }
+        ]
+      },
+      {
+        period: 'Siglo XXI (Actualidad)',
+        title: 'Cuarta Revolución Industrial y Paradigma Tecnocientífico',
+        tag: 'Convergencia Física, Digital y Biológica',
+        tagColor: 'bg-purple-500/15 text-purple-700 dark:text-purple-300',
+        summary: 'Según Klaus Schwab (2016), vivimos una fusión sin precedentes entre sistemas digitales, físicos y biológicos bajo el modelo de la Sociedad Red (Manuel Castells), caracterizada por cambios exponenciales.',
+        transformations: [
+          { title: 'Sociedad Red y Trabajo Digital', desc: 'Las TIC articulan flujos globales de poder e información. La IA generativa y la robótica automatizan tareas cognitivas y consolidan el teletrabajo y la gig economy.' },
+          { title: 'Biomedicina y Bioética (CRISPR)', desc: 'La edición génica y las vacunas de ARNm elevan la esperanza de vida, pero abren dilemas sobre privacidad genética y equidad sanitaria.' },
+          { title: 'Brecha Digital y Crisis Socioambiental', desc: 'Fuerte ambivalencia: impulso a energías limpias frente al extractivismo climático, sumado a la desigualdad en conectividad y alfabetización digital.' }
+        ]
+      }
+    ];
+
+    function selectEra(idx) {
+      const era = erasData[idx];
+      document.querySelectorAll('.era-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'era-btn p-4 rounded-2xl border-2 border-cyan-500 bg-cyan-500/10 text-left transition-all shadow-sm';
+        } else {
+          btn.className = 'era-btn p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-400 text-left transition-all';
+        }
+      });
+
+      const viewer = document.getElementById('era-viewer');
+      viewer.classList.remove('fade-in');
+      void viewer.offsetWidth;
+      viewer.classList.add('fade-in');
+
+      viewer.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold ${era.tagColor}">${era.tag}</span>
+          <span class="text-xs font-bold text-slate-500 dark:text-slate-400"><i class="fa-regular fa-clock mr-1"></i> ${era.period}</span>
+        </div>
+        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-3">${era.title}</h3>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-6">${era.summary}</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          ${era.transformations.map((t, n) => `
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="text-xs font-extrabold text-cyan-600 dark:text-cyan-400 mb-1">0${n + 1}. ${t.title}</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${t.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 4. SECCIÓN 4: COMPARADOR DETERMINISMO VS SCOT
+    // =========================================================
+    const theoriesData = {
+      determinismo: {
+        title: 'Determinismo Tecnológico y Modelo Lineal',
+        subtitle: 'Premisa central: «Las máquinas hacen la historia»',
+        description: 'Sostiene que la tecnología evoluciona siguiendo una lógica interna autónoma e inevitable, actuando como la causa principal que moldea las instituciones, los valores y la organización social sin que la ciudadanía pueda redirigirla.',
+        chain: ['+ Ciencia Básica', '→', '+ Tecnología', '→', '+ Crecimiento Económico', '→', '+ Bienestar Social'],
+        critique: 'Crítica CTS: Las crisis ecológicas, las armas nucleares y el aumento de la desigualdad demostraron que el avance técnico no produce bienestar automático ni es políticamente neutral.'
+      },
+      scot: {
+        title: 'Construcción Social de la Tecnología (SCOT) y Teoría del Actor-Red',
+        subtitle: 'Autores clave: Wiebe Bijker, Trevor Pinch y Bruno Latour',
+        description: 'Demuestra que los artefactos tecnológicos no tienen un único diseño inevitable. Su forma, éxito o fracaso dependen de negociaciones, intereses económicos, valores culturales y luchas de poder entre distintos «grupos sociales relevantes».',
+        chain: ['Valores e Intereses', '⇄', 'Diseño Tecnocientífico', '⇄', 'Regulación y Uso Social', '⇄', 'Co-evolución'],
+        critique: 'Aporte CTS: Abre la "caja negra" de la tecnología y legitima la participación democrática en las decisiones sobre qué innovaciones financiar, regular o limitar.'
+      }
+    };
+
+    function switchTheory(key) {
+      const data = theoriesData[key];
+      const btnDet = document.getElementById('tab-determinismo');
+      const btnScot = document.getElementById('tab-scot');
+
+      if (key === 'determinismo') {
+        btnDet.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-all';
+        btnScot.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+      } else {
+        btnScot.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-all';
+        btnDet.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+      }
+
+      const container = document.getElementById('theory-content');
+      container.classList.remove('fade-in');
+      void container.offsetWidth;
+      container.classList.add('fade-in');
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <span class="text-xs font-bold text-cyan-600 dark:text-cyan-400">${data.subtitle}</span>
+            <h4 class="font-display text-xl font-bold text-slate-900 dark:text-white">${data.title}</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${data.description}</p>
+            <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-slate-700 dark:text-slate-200">
+              ${data.critique}
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-5 border border-slate-200 dark:border-slate-700">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3 text-center">Esquema Causal del Paradigma</div>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              ${data.chain.map(item => item.includes('→') || item.includes('⇄')
+                ? `<span class="font-bold text-cyan-500 text-base">${item}</span>`
+                : `<span class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold shadow-xs">${item}</span>`
+              ).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 5. SECCIÓN 5A: SIMULADOR DE DILEMAS SOCIOTECNOLÓGICOS
+    // =========================================================
+    const dilemmasData = [
+      {
+        category: 'Inteligencia Artificial y Trabajo',
+        title: 'Caso 1: Automatización Algorítmica en la Administración Pública',
+        scenario: 'Un municipio implementa un sistema de IA para asignar ayudas sociales automáticamente y reducir costos. Tras seis meses, se detecta que el algoritmo rechaza desproporcionadamente solicitudes de barrios con baja conectividad digital.',
+        options: [
+          {
+            label: 'A) Mantener el sistema sin cambios porque es técnicamente más rápido y reduce el gasto público.',
+            feedback: 'Enfoque tecnocrático y determinista: prioriza la eficiencia instrumental ignorando que los algoritmos pueden reproducir sesgos estructurales y profundizar la brecha digital.',
+            tag: 'Visión Tecnocrática',
+            color: 'border-rose-500 bg-rose-500/10'
+          },
+          {
+            label: 'B) Realizar una auditoría algorítmica participativa, garantizar supervisión humana y habilitar ventanillas presenciales.',
+            feedback: '¡Excelente criterio CTS! Integra la transparencia algorítmica, la justicia social y la alfabetización ciudadana, evitando que la brecha digital se traduzca en exclusión de derechos.',
+            tag: 'Gobernanza CTS Óptima',
+            color: 'border-emerald-500 bg-emerald-500/10'
+          },
+          {
+            label: 'C) Prohibir permanentemente cualquier uso de software o análisis de datos en el sector público.',
+            feedback: 'Postura ludita o tecnofóbica: renuncia a los beneficios de la ciencia de datos para mejorar políticas públicas, en lugar de someter la tecnología a control democrático.',
+            tag: 'Rechazo Tecnológico',
+            color: 'border-amber-500 bg-amber-500/10'
+          }
+        ]
+      },
+      {
+        category: 'Bioética y Genética (CRISPR)',
+        title: 'Caso 2: Terapia Génica y Equidad en el Acceso a la Salud',
+        scenario: 'Un consorcio biotecnológico desarrolla una terapia basada en edición génica CRISPR que cura una enfermedad hereditaria grave, pero su alto costo de patente la hace accesible solo al 2% más rico de la población.',
+        options: [
+          {
+            label: 'A) Dejar que el mercado fije el precio libremente bajo el argumento de que la innovación siempre termina filtrándose.',
+            feedback: 'Responde al «modelo lineal» ingenuo: asume que el avance científico genera bienestar general por sí solo, ignorando la profundización de asimetrías socioeconómicas en salud.',
+            tag: 'Modelo Lineal de Mercado',
+            color: 'border-amber-500 bg-amber-500/10'
+          },
+          {
+            label: 'B) Impulsar esquemas de Ciencia Abierta, licencias obligatorias de interés público y regulación bioética internacional.',
+            feedback: '¡Acertado! Aplica las recomendaciones de la UNESCO sobre Ciencia Abierta y bioética, equilibrando el incentivo científico con el derecho humano a la salud.',
+            tag: 'Equidad y Ciencia Abierta',
+            color: 'border-emerald-500 bg-emerald-500/10'
+          }
+        ]
+      },
+      {
+        category: 'Crisis Socioambiental y Energía',
+        title: 'Caso 3: Transición Energética y Minería de Litio',
+        scenario: 'Para fabricar baterías de autos eléctricos y reducir emisiones globales, una empresa propone explotar un salar en una región árida donde comunidades locales dependen de esas reservas hídricas.',
+        options: [
+          {
+            label: 'A) Ejecutar la extracción de inmediato porque la descarbonización global justifica cualquier impacto local.',
+            feedback: 'Evidencia la ambivalencia tecnológica: resuelve un problema ambiental global creando una nueva zona de sacrificio socioambiental local sin consulta social.',
+            tag: 'Ambivalencia Extractivista',
+            color: 'border-rose-500 bg-rose-500/10'
+          },
+          {
+            label: 'B) Aplicar el Principio de Precaución (Hans Jonas), evaluar el impacto hídrico independiente y co-diseñar acuerdos con las comunidades.',
+            feedback: '¡Muy bien! El enfoque de Construcción Social (SCOT) y el Principio de Precaución exigen evaluar riesgos irreversibles e incluir a los grupos sociales afectados.',
+            tag: 'Principio de Precaución',
+            color: 'border-emerald-500 bg-emerald-500/10'
+          }
+        ]
+      }
+    ];
+
+    let currentDilemmaIdx = 0;
+
+    function loadDilemma(idx) {
+      currentDilemmaIdx = idx;
+      [0, 1, 2].forEach(i => {
+        const pill = document.getElementById(`dilemma-pill-${i}`);
+        if (i === idx) {
+          pill.className = 'w-7 h-7 rounded-lg text-xs font-bold bg-cyan-600 text-white transition-all';
+        } else {
+          pill.className = 'w-7 h-7 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all';
+        }
+      });
+
+      const d = dilemmasData[idx];
+      const container = document.getElementById('dilemma-container');
+      container.classList.remove('fade-in');
+      void container.offsetWidth;
+      container.classList.add('fade-in');
+
+      container.innerHTML = `
+        <div class="text-xs font-bold text-cyan-600 dark:text-cyan-400 mb-1">${d.category}</div>
+        <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-2">${d.title}</h3>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4 bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-2xl border border-slate-200/70 dark:border-slate-700/70">
+          ${d.scenario}
+        </p>
+        <div class="space-y-2.5" id="dilemma-options">
+          ${d.options.map((opt, oIdx) => `
+            <button onclick="selectDilemmaOption(${idx}, ${oIdx})" class="w-full text-left p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-cyan-500 text-xs sm:text-sm text-slate-700 dark:text-slate-200 transition-all">
+              ${opt.label}
+            </button>
+          `).join('')}
+        </div>
+        <div id="dilemma-feedback" class="hidden mt-4 p-4 rounded-2xl border text-xs leading-relaxed"></div>
+      `;
+    }
+
+    function selectDilemmaOption(dIdx, oIdx) {
+      const opt = dilemmasData[dIdx].options[oIdx];
+      const fb = document.getElementById('dilemma-feedback');
+      fb.className = `mt-4 p-4 rounded-2xl border text-xs leading-relaxed fade-in ${opt.color}`;
+      fb.innerHTML = `
+        <span class="font-extrabold uppercase tracking-wider block mb-1">${opt.tag}</span>
+        ${opt.feedback}
+      `;
+      completedDilemmas.add(dIdx);
+      updateXP();
+    }
+
+    function nextDilemma() {
+      loadDilemma((currentDilemmaIdx + 1) % dilemmasData.length);
+    }
+
+    // =========================================================
+    // 5B. CUESTIONARIO INTERACTIVO DE AUTOEVALUACIÓN
+    // =========================================================
+    const quizQuestions = [
+      {
+        q: 'Según José Ortega y Gasset, ¿cómo se define la «técnica»?',
+        options: [
+          'Como la aplicación exclusiva de ecuaciones matemáticas a la industria.',
+          'Como la reforma que el ser humano impone a la naturaleza para satisfacer sus necesidades, creando una «sobrenaturaleza».',
+          'Como un cuerpo de leyes científicas verificables y falibles.'
+        ],
+        correct: 1,
+        explanation: 'Ortega y Gasset (1939) señala que la técnica es anterior a la ciencia y permite adaptar el medio natural a las necesidades humanas.'
+      },
+      {
+        q: '¿Qué diferencia esencial distingue a la tecnología de la técnica artesanal según Miguel Ángel Quintanilla?',
+        options: [
+          'La tecnología diseña y optimiza procesos sustentándose en el conocimiento científico.',
+          'La técnica utiliza computadoras y la tecnología solo herramientas manuales.',
+          'No existe ninguna diferencia epistemológica entre ambas.'
+        ],
+        correct: 0,
+        explanation: 'La tecnología surge de la convergencia sistemática entre el conocimiento científico y la acción técnica eficiente.'
+      },
+      {
+        q: '¿Cuál fue el impacto social estructural de la Revolución Neolítica?',
+        options: [
+          'La aparición de la burguesía industrial y el proletariado fabril.',
+          'El paso del nomadismo al sedentarismo, los excedentes alimentarios y el surgimiento de las primeras ciudades.',
+          'La consolidación de la Sociedad Red global.'
+        ],
+        correct: 1,
+        explanation: 'Las técnicas agrícolas y de domesticación generaron excedentes que posibilitaron la división social del trabajo y la vida urbana.'
+      },
+      {
+        q: '¿Qué critica el enfoque de Construcción Social de la Tecnología (SCOT) frente al Determinismo Tecnológico?',
+        options: [
+          'Critica que las máquinas sean útiles para la sociedad.',
+          'Rechaza la idea de que la tecnología sea neutral y autónoma, demostrando que su diseño responde a intereses y negociaciones sociales.',
+          'Sostiene que la ciencia no debe usar experimentos.'
+        ],
+        correct: 1,
+        explanation: 'SCOT demuestra que los grupos sociales relevantes moldean el rumbo y diseño de los artefactos tecnológicos.'
+      },
+      {
+        q: '¿A qué se refiere Shoshana Zuboff con el término «Capitalismo de Vigilancia»?',
+        options: [
+          'Al uso de cámaras de seguridad en fábricas del siglo XIX.',
+          'A la captura masiva de la experiencia humana como datos gratuitos para predecir y moldear comportamientos mediante algoritmos.',
+          'Al acceso abierto y gratuito a las publicaciones científicas.'
+        ],
+        correct: 1,
+        explanation: 'El capitalismo de vigilancia convierte los datos conductuales de los usuarios en materia prima para el perfilamiento y predicción comercial.'
+      },
+      {
+        q: '¿Qué establece el Principio de Precaución formulado filosóficamente por Hans Jonas?',
+        options: [
+          'Que ante riesgos plausibles de daños graves o irreversibles, la falta de certeza absoluta no justifica postergar medidas preventivas.',
+          'Que se debe detener toda investigación científica en universidades.',
+          'Que las empresas tecnológicas no deben ser reguladas por los Estados.'
+        ],
+        correct: 0,
+        explanation: 'El principio de responsabilidad exige cautela ética frente a tecnologías con potencial de daño irreversible sobre la humanidad o los ecosistemas.'
+      }
+    ];
+
+    let currentQ = 0;
+    let answeredCurrent = false;
+    let correctCount = 0;
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+      const container = document.getElementById('quiz-container');
+      container.classList.remove('fade-in');
+      void container.offsetWidth;
+      container.classList.add('fade-in');
+
+      if (currentQ >= quizQuestions.length) {
+        document.getElementById('quiz-progress-label').textContent = 'Evaluación Completada';
+        const pct = Math.round((correctCount / quizQuestions.length) * 100);
+        container.innerHTML = `
+          <div class="text-center py-6 space-y-4">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-3xl mx-auto">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <h3 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">¡Has completado la autoevaluación!</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              Obtuviste <strong class="text-emerald-600 dark:text-emerald-400">${correctCount} de ${quizQuestions.length}</strong> respuestas correctas (${pct}%).
+            </p>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-600 dark:text-slate-300 max-w-md mx-auto">
+              ${pct >= 80
+                ? 'Dominas con solvencia las distinciones epistemológicas entre técnica, ciencia y tecnología, así como los debates contemporáneos CTS.'
+                : 'Buen progreso. Te recomendamos repasar los módulos de Fundamentos y Enfoques CTS para consolidar los conceptos clave.'}
+            </div>
+            <button onclick="restartQuiz()" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition-colors">
+              <i class="fa-solid fa-rotate-right mr-1"></i> Reiniciar cuestionario
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = quizQuestions[currentQ];
+      document.getElementById('quiz-progress-label').textContent = `Pregunta ${currentQ + 1} de ${quizQuestions.length}`;
+
+      container.innerHTML = `
+        <h3 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4 leading-snug">
+          ${item.q}
+        </h3>
+        <div class="space-y-2.5">
+          ${item.options.map((opt, idx) => `
+            <button onclick="answerQuiz(${idx})" id="q-opt-${idx}" class="w-full text-left p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-xs sm:text-sm text-slate-700 dark:text-slate-200 transition-all">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div id="quiz-feedback" class="hidden mt-4 p-3.5 rounded-2xl text-xs leading-relaxed"></div>
+      `;
+    }
+
+    function answerQuiz(selectedIdx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      const item = quizQuestions[currentQ];
+      const isCorrect = selectedIdx === item.correct;
+
+      if (isCorrect) {
+        correctCount++;
+        quizScore = correctCount * 10;
+        updateXP();
+      }
+
+      item.options.forEach((_, idx) => {
+        const btn = document.getElementById(`q-opt-${idx}`);
+        btn.disabled = true;
+        if (idx === item.correct) {
+          btn.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white';
+        } else if (idx === selectedIdx) {
+          btn.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-rose-500 bg-rose-500/10 text-xs sm:text-sm text-slate-700 dark:text-slate-300';
+        } else {
+          btn.className = 'w-full text-left p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 opacity-50 text-xs sm:text-sm';
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.className = `mt-4 p-3.5 rounded-2xl text-xs leading-relaxed fade-in ${isCorrect ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-200' : 'bg-rose-500/15 text-rose-800 dark:text-rose-200'}`;
+      fb.innerHTML = `<strong>${isCorrect ? '¡Correcto!' : 'Respuesta incorrecta.'}</strong> ${item.explanation}`;
+
+      document.getElementById('quiz-next-btn').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      currentQ++;
+      renderQuestion();
+    }
+
+    function restartQuiz() {
+      currentQ = 0;
+      correctCount = 0;
+      quizScore = 0;
+      updateXP();
+      renderQuestion();
+    }
+
+    // =========================================================
+    // 6. GLOSARIO RÁPIDO CON FILTRO INSTANTÁNEO Y COPIADO APA
+    // =========================================================
+    const glossaryTerms = [
+      { term: 'Tecnociencia', def: 'Interdependencia estrecha entre ciencia y tecnología contemporánea donde la investigación científica depende de instrumentos tecnológicos avanzados y viceversa.' },
+      { term: 'Brecha Digital', def: 'Desigualdad en el acceso material a dispositivos y conectividad, así como en las competencias críticas (alfabetización digital) para aprovechar las TIC.' },
+      { term: 'Sociedad Red', def: 'Estructura social articulada en torno a redes digitales de información que reconfiguran la economía, el poder y la cultura a escala global (Manuel Castells).' },
+      { term: 'Edición Génica (CRISPR)', def: 'Tecnología biotecnológica que permite modificar secuencias específicas de ADN con alta precisión, abriendo terapias médicas y debates bioéticos.' },
+      { term: 'Asimetría Epistémica', def: 'Desequilibrio de conocimiento en el que las corporaciones digitales acumulan datos exhaustivos sobre los ciudadanos mientras sus algoritmos son opacos.' },
+      { term: 'Alfabetización Tecnocientífica', def: 'Formación ciudadana indispensable para comprender, evaluar y participar democráticamente en las decisiones sobre ciencia y tecnología.' }
+    ];
+
+    function renderGlossary(list) {
+      const container = document.getElementById('glossary-list');
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No se encontraron términos coincidentes.</p>`;
+        return;
+      }
+      container.innerHTML = list.map(item => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+          <div class="font-bold text-sm text-slate-900 dark:text-white">${item.term}</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${item.def}</p>
+        </div>
+      `).join('');
+    }
+
+    function filterGlossary() {
+      const q = document.getElementById('glossary-search').value.toLowerCase().trim();
+      const filtered = glossaryTerms.filter(item =>
+        item.term.toLowerCase().includes(q) || item.def.toLowerCase().includes(q)
+      );
+      renderGlossary(filtered);
+    }
+
+    function copyCitationSummary() {
+      const text = `Referencias Bibliográficas (APA 7ª ed.):
+- Bunge, M. (1960). La ciencia, su método y su filosofía. Siglo Veinte.
+- Castells, M. (2006). La sociedad red: una visión global. Alianza Editorial.
+- Jonas, H. (1995). El principio de responsabilidad: Ensayo de una ética para la civilización tecnológica. Herder. (Obra original publicada en 1979).
+- Ortega y Gasset, J. (2004). Meditación de la técnica. Alianza Editorial. (Obra original publicada en 1939).
+- Quintanilla, M. Á. (2005). Tecnología: Un enfoque filosófico y otros ensayos de filosofía de la tecnología. Fondo de Cultura Económica.
+- Schwab, K. (2016). La cuarta revolución industrial. Debate.
+- Zuboff, S. (2020). La era del capitalismo de vigilancia: La lucha por un futuro humano frente a las nuevas fronteras del poder. Paidós.
+- UNESCO. (2021). Recomendación de la UNESCO sobre la Ciencia Abierta. Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura.`;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const label = document.getElementById('copy-btn-text');
+        label.textContent = '¡Bibliografía copiada al portapapeles!';
+        setTimeout(() => { label.textContent = 'Copiar bibliografía en formato APA'; }, 2500);
+      } catch (err) {
+        console.error('Error al copiar:', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================
+    // 7. MODAL COMPARTIR / PUBLICAR ENLACE EN GITHUB PAGES
+    // =========================================================
+    function openPublishModal() {
+      document.getElementById('publish-modal').classList.remove('hidden');
+    }
+
+    function closePublishModal() {
+      document.getElementById('publish-modal').classList.add('hidden');
+    }
+
+    function copyFullHtmlCode() {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const textarea = document.createElement('textarea');
+      textarea.value = fullHtml;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const label = document.getElementById('copy-html-btn-text');
+        label.textContent = '¡Código HTML copiado!';
+        setTimeout(() => { label.textContent = 'Copiar código HTML completo'; }, 2500);
+      } catch (err) {
+        console.error('Error al copiar HTML:', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Cerrar modal al hacer clic fuera del cuadro
+    document.getElementById('publish-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'publish-modal') closePublishModal();
+    });
+
+    // =========================================================
+    // INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      selectConcept('tecnica');
+      selectEra(0);
+      switchTheory('determinismo');
+      loadDilemma(0);
+      renderQuestion();
+      renderGlossary(glossaryTerms);
+    });
+  </script>
+</body>
+</html>
